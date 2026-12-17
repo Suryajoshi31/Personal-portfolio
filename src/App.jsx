@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { Routes, Route } from "react-router-dom";
 
+import IntroLoader from "./components/IntroLoader";
 import About from "./components/About";
 import Home from "./components/Home";
 import Navbar from "./components/Navbar";
@@ -10,7 +10,8 @@ import Footer from "./components/Footer";
 import Project from "./components/Project";
 
 function App() {
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(true);
+  const [showIntro, setShowIntro] = useState(true);
 
   useEffect(() => {
     if (isDarkMode) {
@@ -20,10 +21,12 @@ function App() {
     }
   }, [isDarkMode]);
 
-  const toggleTheme = () => setIsDarkMode(!isDarkMode);
+  const toggleTheme = () => setIsDarkMode((prev) => !prev);
 
   return (
-    <div className="bg-slate-50 dark:bg-slate-950 min-h-screen w-full overflow-hidden text-slate-900 dark:text-white selection:bg-indigo-200 dark:selection:bg-indigo-900 transition-colors duration-300">
+    <div className="bg-white dark:bg-black min-h-screen w-full overflow-x-hidden text-black dark:text-white selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black transition-colors duration-300">
+      {showIntro && <IntroLoader onFinish={() => setShowIntro(false)} />}
+
       <Navbar isDarkMode={isDarkMode} toggleTheme={toggleTheme} />
 
       <main>

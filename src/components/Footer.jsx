@@ -1,52 +1,76 @@
-import { RiGithubFill, RiLinkedinBoxFill, RiFacebookBoxFill, RiTwitterXFill } from "@remixicon/react";
+import {
+  RiGithubFill,
+  RiLinkedinBoxFill,
+  RiFacebookBoxFill,
+  RiTwitterXFill,
+} from "@remixicon/react";
 
 const Footer = () => {
   return (
-    <footer className="bg-white dark:bg-slate-950 transition-colors duration-300 border-t border-slate-100 dark:border-slate-800 pt-16 pb-8 relative overflow-hidden">
-      {/* Subtle top gradient */}
-      <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-indigo-200 dark:via-indigo-800 to-transparent"></div>
-
+    <footer className="bg-white dark:bg-black transition-colors duration-300 border-t border-black/10 dark:border-white/15 pt-14 pb-8 relative">
       <div className="max-w-7xl mx-auto px-6 md:px-10 flex flex-col md:flex-row items-center justify-between gap-8">
-        
         {/* Left: Brand */}
-        <div className="text-center md:text-left space-y-3">
-          <h3 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight flex items-center justify-center md:justify-start gap-1">
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-emerald-500 dark:from-indigo-400 dark:to-emerald-400">
-              SURYA
-            </span>
-            
+        <div className="text-center md:text-left space-y-2">
+          <h3 className="text-2xl font-black text-black dark:text-white tracking-tight flex items-center justify-center md:justify-start gap-1">
+            <span>SURYA</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-black dark:bg-white inline-block mt-2" />
           </h3>
-          <p className="text-slate-500 dark:text-slate-400 text-sm font-medium max-w-xs">Building digital products, brands, and experiences that matter.</p>
+          <p className="text-neutral-600 dark:text-neutral-400 text-sm max-w-xs">
+            Building digital products, real-time apps, and experiences that matter.
+          </p>
         </div>
 
         {/* Right: Social & Copyright */}
-        <div className="flex flex-col items-center md:items-end gap-6">
-          <div className="flex gap-4">
-            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900 text-slate-400 dark:text-slate-500 hover:text-white dark:hover:text-white hover:bg-slate-900 dark:hover:bg-slate-700 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-transparent dark:border-slate-800">
-              <RiGithubFill size={20} />
+        <div className="flex flex-col items-center md:items-end gap-5">
+          <div className="flex gap-3">
+            <a
+              href="https://github.com/Suryajoshi31"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="p-3 rounded-xl bg-neutral-100 dark:bg-neutral-950 text-neutral-700 dark:text-neutral-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black border border-black/10 dark:border-white/15 transition-all duration-200"
+            >
+              <RiGithubFill size={18} />
             </a>
-            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900 text-slate-400 dark:text-slate-500 hover:text-white dark:hover:text-white hover:bg-blue-600 dark:hover:bg-blue-600 hover:shadow-lg hover:shadow-blue-600/30 dark:hover:shadow-blue-900/30 hover:-translate-y-1 transition-all duration-300 border border-transparent dark:border-slate-800">
-              <RiLinkedinBoxFill size={20} />
+            <a
+              href="https://www.linkedin.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="p-3 rounded-xl bg-neutral-100 dark:bg-neutral-950 text-neutral-700 dark:text-neutral-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black border border-black/10 dark:border-white/15 transition-all duration-200"
+            >
+              <RiLinkedinBoxFill size={18} />
             </a>
-            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900 text-slate-400 dark:text-slate-500 hover:text-white dark:hover:text-white hover:bg-blue-500 dark:hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-500/30 dark:hover:shadow-blue-900/30 hover:-translate-y-1 transition-all duration-300 border border-transparent dark:border-slate-800">
-              <RiFacebookBoxFill size={20} />
+            <a
+              href="https://www.facebook.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              className="p-3 rounded-xl bg-neutral-100 dark:bg-neutral-950 text-neutral-700 dark:text-neutral-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black border border-black/10 dark:border-white/15 transition-all duration-200"
+            >
+              <RiFacebookBoxFill size={18} />
             </a>
-            <a href="#" className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900 text-slate-400 dark:text-slate-500 hover:text-white dark:hover:text-white hover:bg-slate-900 dark:hover:bg-slate-700 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-transparent dark:border-slate-800">
-              <RiTwitterXFill size={20} />
+            <a
+              href="#"
+              aria-label="X"
+              className="p-3 rounded-xl bg-neutral-100 dark:bg-neutral-950 text-neutral-700 dark:text-neutral-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black border border-black/10 dark:border-white/15 transition-all duration-200"
+            >
+              <RiTwitterXFill size={18} />
             </a>
           </div>
-          
-          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-6 pt-4 border-t border-slate-100 dark:border-slate-800">
-            <p className="text-slate-400 dark:text-slate-500 text-[11px] font-bold uppercase tracking-widest">
+
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-5 pt-4 border-t border-black/10 dark:border-white/10">
+            <p className="text-neutral-500 dark:text-neutral-400 text-[11px] font-mono font-bold uppercase tracking-widest">
               © {new Date().getFullYear()} Surya Joshi
             </p>
-            <span className="hidden sm:inline text-slate-300 dark:text-slate-700">•</span>
-            <p className="text-slate-400 dark:text-slate-500 text-[11px] font-bold uppercase tracking-widest">
+            <span className="hidden sm:inline text-neutral-300 dark:text-neutral-700">
+              •
+            </span>
+            <p className="text-neutral-500 dark:text-neutral-400 text-[11px] font-mono font-bold uppercase tracking-widest">
               All Rights Reserved
             </p>
           </div>
         </div>
-
       </div>
     </footer>
   );

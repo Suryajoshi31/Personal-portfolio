@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   RiHtml5Fill,
   RiCss3Fill,
@@ -7,88 +8,119 @@ import {
   RiGithubFill,
   RiDatabase2Fill,
 } from "@remixicon/react";
-
-import { motion } from "framer-motion";
-import { FaNodeJs } from "react-icons/fa";
-import { SiExpress } from "react-icons/si";
+import { motion, AnimatePresence } from "framer-motion";
+import { FaNodeJs, FaPython } from "react-icons/fa";
+import {
+  SiExpress,
+  SiSocketdotio,
+  SiPostgresql,
+  SiC,
+  SiCplusplus,
+  SiGit,
+} from "react-icons/si";
 
 const skillList = [
-  { name: "HTML5", icon: <RiHtml5Fill className="text-orange-500" /> },
-  { name: "CSS3", icon: <RiCss3Fill className="text-blue-500" /> },
-  { name: "JavaScript", icon: <RiJavascriptFill className="text-yellow-500" /> },
-  { name: "Tailwind CSS", icon: <RiTailwindCssFill className="text-sky-500" /> },
-  { name: "React JS", icon: <RiReactjsFill className="text-cyan-500" /> },
-  { name: "Node.js", icon: <FaNodeJs className="text-green-600" /> },
-  { name: "Express.js", icon: <SiExpress className="text-slate-700 dark:text-slate-300" /> },
-  { name: "MongoDB", icon: <RiDatabase2Fill className="text-emerald-500" /> },
-  { name: "Git & GitHub", icon: <RiGithubFill className="text-slate-800 dark:text-slate-200" /> },
+  { name: "HTML5", category: "Frontend", icon: <RiHtml5Fill className="text-orange-500" /> },
+  { name: "CSS3", category: "Frontend", icon: <RiCss3Fill className="text-blue-500" /> },
+  { name: "JavaScript", category: "Frontend", icon: <RiJavascriptFill className="text-yellow-500" /> },
+  { name: "React.js", category: "Frontend", icon: <RiReactjsFill className="text-cyan-500" /> },
+  { name: "Tailwind CSS", category: "Frontend", icon: <RiTailwindCssFill className="text-sky-500" /> },
+  { name: "Node.js", category: "Backend", icon: <FaNodeJs className="text-green-600" /> },
+  { name: "Express.js", category: "Backend", icon: <SiExpress className="text-black dark:text-white" /> },
+  { name: "Socket.IO", category: "Backend", icon: <SiSocketdotio className="text-black dark:text-white" /> },
+  { name: "MongoDB", category: "Database", icon: <RiDatabase2Fill className="text-emerald-500" /> },
+  { name: "PostgreSQL", category: "Database", icon: <SiPostgresql className="text-sky-600 dark:text-sky-400" /> },
+  { name: "C", category: "Languages", icon: <SiC className="text-blue-600 dark:text-blue-400" /> },
+  { name: "C++", category: "Languages", icon: <SiCplusplus className="text-blue-500" /> },
+  { name: "Python", category: "Languages", icon: <FaPython className="text-yellow-500" /> },
+  { name: "Git", category: "Tools", icon: <SiGit className="text-orange-600" /> },
+  { name: "GitHub", category: "Tools", icon: <RiGithubFill className="text-black dark:text-white" /> },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5 },
-  },
-};
+const CATEGORIES = ["All", "Frontend", "Backend", "Database", "Languages", "Tools"];
 
 const Skills = () => {
-  return (
-    <section id="skills" className="py-24 bg-slate-50 dark:bg-slate-900 relative transition-colors duration-300">
-      <div className="absolute top-1/2 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-slate-200 dark:via-slate-700 to-transparent"></div>
+  const [activeCategory, setActiveCategory] = useState("All");
 
+  const filteredSkills =
+    activeCategory === "All"
+      ? skillList
+      : skillList.filter((skill) => skill.category === activeCategory);
+
+  return (
+    <section
+      id="skills"
+      className="py-24 md:py-32 bg-white dark:bg-black relative transition-colors duration-300 border-t border-black/10 dark:border-white/10"
+    >
       <div className="max-w-7xl mx-auto px-6 md:px-10 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center max-w-2xl mx-auto mb-20"
+          className="text-center max-w-2xl mx-auto mb-12 space-y-3"
         >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white mb-6 tracking-tight">
+          <span className="text-xs font-mono font-bold tracking-[0.25em] uppercase text-neutral-500 dark:text-neutral-400">
+            03 // Technical Skills
+          </span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-black dark:text-white tracking-tight">
             SKILLS
           </h2>
+          <p className="text-neutral-600 dark:text-neutral-400 text-sm md:text-base">
+            Technologies, databases, and programming languages I use to ship
+            full-stack and real-time software.
+          </p>
         </motion.div>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 lg:gap-8"
-        >
-          {skillList.map((skill, index) => (
-            <motion.div
-              variants={itemVariants}
-              key={index}
-              className="group bg-white dark:bg-slate-800/50 rounded-3xl p-8 border border-slate-100 dark:border-slate-700/50 shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-2xl hover:shadow-indigo-500/10 dark:hover:shadow-indigo-500/20 hover:border-indigo-100 dark:hover:border-indigo-500/30 transition-all duration-300 relative overflow-hidden backdrop-blur-sm"
+        {/* Category Filter Tabs */}
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
+          {CATEGORIES.map((category) => (
+            <button
+              key={category}
+              onClick={() => setActiveCategory(category)}
+              className={`px-4 py-2 rounded-full text-xs font-mono font-bold uppercase tracking-wider border transition-all duration-200 cursor-pointer ${
+                activeCategory === category
+                  ? "bg-black text-white border-black dark:bg-white dark:text-black dark:border-white"
+                  : "bg-transparent text-neutral-600 dark:text-neutral-400 border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white hover:text-black dark:hover:text-white"
+              }`}
             >
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-indigo-50/50 dark:to-indigo-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-
-              <div className="relative z-10 flex flex-col items-center text-center space-y-5">
-                <div className="text-6xl group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-500 drop-shadow-sm">
-                  {skill.icon}
-                </div>
-
-                <div>
-                  <h3 className="font-extrabold text-slate-900 dark:text-slate-100 text-lg mb-1 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                    {skill.name}
-                  </h3>
-                </div>
-              </div>
-            </motion.div>
+              {category}
+            </button>
           ))}
+        </div>
+
+        <motion.div
+          layout
+          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5 lg:gap-6"
+        >
+          <AnimatePresence mode="popLayout">
+            {filteredSkills.map((skill) => (
+              <motion.div
+                layout
+                key={skill.name}
+                initial={{ opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.94 }}
+                transition={{ duration: 0.25 }}
+                className="group bg-neutral-50 dark:bg-neutral-950 rounded-2xl p-7 border border-black/10 dark:border-white/15 hover:border-black dark:hover:border-white hover:-translate-y-1 transition-all duration-300 relative overflow-hidden"
+              >
+                <div className="relative z-10 flex flex-col items-center text-center space-y-4">
+                  <div className="text-5xl group-hover:scale-110 transition-transform duration-300">
+                    {skill.icon}
+                  </div>
+
+                  <div>
+                    <h3 className="font-bold text-black dark:text-white text-base tracking-tight">
+                      {skill.name}
+                    </h3>
+                    <span className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">
+                      {skill.category}
+                    </span>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </motion.div>
       </div>
     </section>

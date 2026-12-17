@@ -1,137 +1,175 @@
-import profile from "../assets/profile.jpg";
 import { motion } from "framer-motion";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-import { useRef } from "react";
 import { Typewriter } from "react-simple-typewriter";
+import {
+  RiArrowDownLine,
+  RiDownloadLine,
+  RiArrowRightUpLine,
+  RiMapPinLine,
+} from "@remixicon/react";
+
+const HIGHLIGHTS = [
+  { label: "Core Stack", value: "MERN & PostgreSQL" },
+  { label: "Real-Time", value: "Socket.IO & REST APIs" },
+  { label: "Education", value: "B.E. Computer Eng. (TU)" },
+];
 
 const Home = () => {
-  const containerRef = useRef(null);
-
-  useGSAP(() => {
-    const tl = gsap.timeline();
-
-    // Animate stats
-    tl.fromTo(
-      ".gsap-stat",
-      { opacity: 0, y: 20 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        stagger: 0.2,
-        ease: "power3.out",
-        delay: 0.8 // Wait for framer-motion text to come in
-      }
-    );
-  }, { scope: containerRef });
-
   return (
-    <section id="home" ref={containerRef} className="relative min-h-screen flex items-center justify-center pt-20 pb-12 overflow-hidden bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
-      {/* Decorative Background Elements */}
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-indigo-400/20 dark:bg-indigo-600/20 rounded-full blur-[120px] pointer-events-none"></div>
-      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-emerald-400/20 dark:bg-emerald-600/20 rounded-full blur-[120px] pointer-events-none"></div>
+    <section
+      id="home"
+      className="relative min-h-screen flex flex-col items-center justify-center pt-28 pb-20 overflow-hidden bg-white dark:bg-black transition-colors duration-300"
+    >
+      {/* Subtle monochrome dot grid */}
+      <div
+        className="absolute inset-0 opacity-[0.06] dark:opacity-[0.08] pointer-events-none"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle, currentColor 1px, transparent 1px)",
+          backgroundSize: "36px 36px",
+        }}
+      />
 
-      <div className="max-w-7xl mx-auto flex flex-col-reverse lg:flex-row items-center justify-between gap-16 px-6 md:px-10 z-10 w-full">
+      {/* Radial vignette */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,white_85%)] dark:bg-[radial-gradient(circle_at_center,transparent_20%,black_85%)] pointer-events-none" />
 
-        {/* Text Content */}
-        <div className="lg:w-1/2 text-center lg:text-left space-y-8">
-          <div className="space-y-4">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-block"
-            >
-
-            </motion.div>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-3xl md:text-7xl lg:text-[5rem] font-bold text-slate-900 dark:text-white leading-[1.1] tracking-tight"
-            >
-              Hi,  <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-blue-500 to-emerald-400 dark:from-indigo-400 dark:via-blue-400 dark:to-emerald-300">
-                I'am Surya Joshi
-              </span>
-            </motion.h1>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="text-xl md:text-2xl text-slate-600 dark:text-slate-300 font-medium max-w-2xl mx-auto lg:mx-0 min-h-[40px]"
-            >
-              <span className="text-slate-900 dark:text-white font-semibold">
-                <Typewriter
-                  words={['Computer Engineering Student', 'Full-Stack Developer']}
-                  loop={true}
-                  cursor
-                  cursorStyle='|'
-                  typeSpeed={70}
-                  deleteSpeed={50}
-                  delaySpeed={2000}
-                />
-              </span>
-            </motion.div>
-          </div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="text-slate-500 dark:text-slate-400 text-lg md:text-xl max-w-xl mx-auto lg:mx-0 leading-relaxed"
-          >
-
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="flex flex-col sm:flex-row gap-5 pt-4 justify-center lg:justify-start"
-          >
-            <a href="#contact" className="group relative inline-flex items-center justify-center bg-slate-900 dark:bg-indigo-600 text-white py-4 px-8 rounded-full font-bold shadow-xl shadow-slate-900/20 dark:shadow-indigo-900/40 hover:shadow-indigo-500/25 hover:bg-indigo-600 dark:hover:bg-indigo-500 transition-all duration-300 transform hover:-translate-y-1 overflow-hidden">
-              <span className="relative z-10">Hire Me</span>
-              <div className="absolute inset-0 h-full w-full bg-gradient-to-r from-indigo-600 to-blue-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            </a>
-
-            <a href="/Surya_joshi_Resume.pdf" download className="inline-flex items-center justify-center bg-white dark:bg-slate-900 text-slate-900 dark:text-white border-2 border-slate-200 dark:border-slate-700 py-4 px-8 rounded-full font-bold hover:bg-slate-50 dark:hover:bg-slate-800 hover:border-indigo-200 dark:hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-300 transform hover:-translate-y-1">
-              Download CV
-            </a>
-          </motion.div>
-
-
-        </div>
-
-        {/* Image / Illustration */}
+      <div className="max-w-5xl mx-auto px-6 md:px-10 relative z-10 w-full text-center flex flex-col items-center space-y-8">
+        {/* Status & Location Pill */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
-          animate={{ opacity: 1, scale: 1, rotate: 0 }}
-          transition={{ duration: 0.8, type: "spring", bounce: 0.4 }}
-          className="lg:w-1/2 flex justify-center lg:justify-end relative"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="inline-flex flex-wrap items-center justify-center gap-3 px-4 py-2 rounded-full border border-black/15 dark:border-white/20 bg-neutral-100/80 dark:bg-neutral-900/80 backdrop-blur-sm"
         >
-          <div className="relative group perspective-1000">
-            {/* Animated Glow Behind Image */}
-            <div className="absolute -inset-4 bg-gradient-to-tr from-indigo-600 to-emerald-400 rounded-full blur-2xl opacity-40 group-hover:opacity-60 transition duration-700 animate-pulse"></div>
-
-            <div className="relative bg-white dark:bg-slate-900 p-3 rounded-[3rem] shadow-2xl overflow-hidden border border-white/50 dark:border-white/10 backdrop-blur-sm transform transition-transform duration-500 group-hover:scale-[1.02] group-hover:-rotate-2">
-              <div className="w-72 h-72 md:w-96 md:h-96 rounded-[2.5rem] overflow-hidden bg-slate-100 dark:bg-slate-800 relative">
-                <img
-                  src={profile}
-                  alt="Surya Joshi"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-                {/* Overlay gradient for premium feel */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/30 to-transparent mix-blend-overlay"></div>
-              </div>
-            </div>
-          </div>
+          <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-neutral-800 dark:text-neutral-200">
+            <span className="w-2 h-2 rounded-full bg-black dark:bg-white animate-pulse" />
+            Open to MERN Stack Roles
+          </span>
+          <span className="text-neutral-400 dark:text-neutral-600 hidden sm:inline">
+            |
+          </span>
+          <span className="inline-flex items-center gap-1 text-xs font-mono text-neutral-600 dark:text-neutral-400">
+            <RiMapPinLine size={13} />
+            Bhaktapur, Nepal
+          </span>
         </motion.div>
 
+        {/* Main Introduction Heading */}
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-black text-black dark:text-white leading-[1.05] tracking-tight"
+        >
+          Hi, I&apos;m{" "}
+          <span className="underline decoration-2 underline-offset-8 decoration-black/30 dark:decoration-white/30">
+            Surya Joshi
+          </span>
+        </motion.h1>
+
+        {/* Typewriter Role */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="text-xl sm:text-2xl md:text-3xl font-mono text-neutral-700 dark:text-neutral-300 min-h-[42px]"
+        >
+          <span className="text-black dark:text-white font-semibold">
+            <Typewriter
+              words={[
+                "MERN Stack Developer",
+                "Computer Engineering Student",
+                "Real-Time Web & API Builder",
+              ]}
+              loop={true}
+              cursor
+              cursorStyle="_"
+              typeSpeed={70}
+              deleteSpeed={45}
+              delaySpeed={1800}
+            />
+          </span>
+        </motion.div>
+
+        {/* Crisp Introduction Bio */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="text-neutral-600 dark:text-neutral-400 text-base sm:text-lg md:text-xl max-w-2xl leading-relaxed"
+        >
+          Enthusiastic Computer Engineering student with a strong foundation in
+          MongoDB, Express.js, React.js, Node.js, PostgreSQL, and Socket.IO.
+          Passionate about building real-world web applications and contributing
+          to innovative engineering teams.
+        </motion.p>
+
+        {/* Action Buttons */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2 w-full sm:w-auto"
+        >
+          <a
+            href="#contact"
+            className="w-full sm:w-auto group inline-flex items-center justify-center gap-2 bg-black dark:bg-white text-white dark:text-black py-4 px-9 rounded-full font-bold hover:opacity-85 transition-all duration-300 transform hover:-translate-y-0.5"
+          >
+            <span>Hire Me</span>
+            <RiArrowRightUpLine
+              size={18}
+              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
+          </a>
+
+          <a
+            href="/Surya_joshi_Resume.pdf"
+            download="Surya_Joshi_Resume.pdf"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-transparent text-black dark:text-white border border-black/25 dark:border-white/25 py-4 px-9 rounded-full font-bold hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300 transform hover:-translate-y-0.5"
+          >
+            <RiDownloadLine size={18} />
+            <span>Download CV</span>
+          </a>
+        </motion.div>
+
+        {/* Minimalist Highlights Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.55 }}
+          className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-8 w-full max-w-3xl"
+        >
+          {HIGHLIGHTS.map((item) => (
+            <div
+              key={item.label}
+              className="px-5 py-4 rounded-2xl border border-black/10 dark:border-white/15 bg-neutral-50/80 dark:bg-neutral-950/80 text-center"
+            >
+              <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400 mb-1">
+                {item.label}
+              </p>
+              <p className="text-sm font-bold text-black dark:text-white">
+                {item.value}
+              </p>
+            </div>
+          ))}
+        </motion.div>
       </div>
+
+      {/* Scroll Indicator */}
+      <motion.a
+        href="#about"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.9, duration: 0.6 }}
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-xs font-mono uppercase tracking-[0.25em] text-neutral-500 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors"
+      >
+        <span>Scroll</span>
+        <motion.span
+          animate={{ y: [0, 5, 0] }}
+          transition={{ repeat: Infinity, duration: 1.6, ease: "easeInOut" }}
+        >
+          <RiArrowDownLine size={16} />
+        </motion.span>
+      </motion.a>
     </section>
   );
 };
